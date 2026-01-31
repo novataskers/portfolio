@@ -84,41 +84,10 @@ export function Projects() {
               </div>
 
               {/* Content */}
-              <div className="p-6 space-y-4">
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-0.5 rounded-full bg-background border text-[10px] font-bold uppercase tracking-wider"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold font-space group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-4 pt-2">
-                  <a
-                    href={project.link}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-primary transition-colors"
-                  >
-                    View Project <ExternalLink size={14} />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium hover:text-primary transition-colors"
-                  >
-                    Source <Github size={14} />
-                  </a>
-                </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold font-space group-hover:text-primary transition-colors">
+                  {project.title}
+                </h3>
               </div>
             </motion.div>
           ))}
