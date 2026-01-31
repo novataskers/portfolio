@@ -38,12 +38,9 @@ const projects = [
 export function Projects() {
   return (
     <section id="works" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto space-y-16">
-        <div className="space-y-4 text-center md:text-left">
-          <h2 className="text-2xl md:text-4xl font-bold font-space">Selected Works</h2>
-          <p className="text-muted-foreground text-lg max-w-xl">
-            A collection of projects where I've combined design and technology.
-          </p>
+      <div className="max-w-7xl mx-auto space-y-10">
+        <div className="text-center md:text-left">
+          <h2 className="text-2xl md:text-4xl font-bold font-space"> My Portfolio</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
