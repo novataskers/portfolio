@@ -8,30 +8,18 @@ import Image from "next/image";
 const projects = [
   {
     title: "EcoSphere AI",
-    description: "An AI-powered environmental monitoring platform providing real-time data visualization.",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop",
     video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
-    tags: ["React", "Three.js", "AI", "Tailwind"],
-    link: "#",
-    github: "#",
   },
   {
     title: "Nova Dashboard",
-    description: "High-performance analytics dashboard for crypto assets with interactive charts.",
     image: "https://images.unsplash.com/photo-1551288049-bbdac8626ad1?q=80&w=2070&auto=format&fit=crop",
     video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
-    tags: ["Next.js", "Recharts", "Framer Motion"],
-    link: "#",
-    github: "#",
   },
   {
     title: "Aura Lifestyle",
-    description: "Minimalist e-commerce platform focusing on sustainable living and design.",
     image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop",
     video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-a-laptop-4481-large.mp4",
-    tags: ["TypeScript", "Stripe", "Next.js"],
-    link: "#",
-    github: "#",
   },
 ];
 
