@@ -4,5 +4,7 @@
   "version": "1.0",
   "startupCommands": [
     "bun install; bun run dev"
-  ]
+  ],
+  "deployedWithUserToken": true,
+  "vercelProjectId": "prj_n9K5FEzxdYYTXo6gUoYzkdUJsXQ6"
 }
