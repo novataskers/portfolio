@@ -14,24 +14,40 @@ import {
 const projects = [
   {
     title: "Project Showreel",
-    description: "A comprehensive compilation of my best work in cinematography, editing, and creative production. This reel showcases my range across different styles and technologies.",
+    description: "A high-octane compilation of my best work in cinematography, professional editing, and motion graphics. This showreel highlights my ability to blend visual effects with compelling storytelling.",
     video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
-    isShowing: true, // Always play this one
+    isShowing: true,
+    tags: ["Cinematography", "Editing", "VFX"]
   },
   {
-    title: "EcoSphere AI",
-    description: "A sustainable intelligence platform designed to monitor and optimize environmental impact using advanced machine learning algorithms and real-time data visualization.",
+    title: "Professional Motion Graphics",
+    description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
     video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
+    tags: ["Animation", "Branding", "After Effects"]
   },
   {
-    title: "Nova Dashboard",
-    description: "A high-performance analytics dashboard featuring real-time data streaming, customizable widgets, and seamless integration with multiple cloud services.",
+    title: "Hollywood Level VFX & CGI",
+    description: "Advanced visual effects and computer-generated imagery that push the boundaries of reality. Specializing in compositing, particle systems, and realistic environment creation.",
     video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-a-laptop-4481-large.mp4",
+    tags: ["VFX", "CGI", "3D Rendering"]
   },
   {
-    title: "Aura Lifestyle",
-    description: "A premium lifestyle and wellness application focusing on mindfulness, balanced living, and community-driven health goals with an elegant user interface.",
+    title: "High Quality Video Editing",
+    description: "Precision editing for ads and creative content. I focus on rhythm, color grading, and sound design to ensure every frame contributes to the narrative flow.",
     video: "https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-11604-large.mp4",
+    tags: ["Editing", "Color Grading", "Sound Design"]
+  },
+  {
+    title: "AI Video Generation",
+    description: "Exploring the frontier of AI-driven content creation. Utilizing the latest stable diffusion and generative video models to create unique, surreal visual experiences.",
+    video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
+    tags: ["AI", "Generative Art", "Innovation"]
+  },
+  {
+    title: "AI Documentaries",
+    description: "A new approach to storytelling, combining deep-dive documentary research with AI-enhanced visuals and archival restoration techniques.",
+    video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
+    tags: ["Documentary", "AI", "Storytelling"]
   },
 ];
 
@@ -105,13 +121,13 @@ export function Projects() {
                   </DialogDescription>
                 </DialogHeader>
                 
-                <div className="flex flex-wrap gap-2 pt-2">
-                   {["Direction", "Production", "Design"].map((tag) => (
-                     <span key={tag} className="px-3 py-1 rounded-full bg-muted text-xs font-medium">
-                       {tag}
-                     </span>
-                   ))}
-                </div>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                     {selectedProject.tags.map((tag) => (
+                       <span key={tag} className="px-3 py-1 rounded-full bg-muted text-xs font-medium">
+                         {tag}
+                       </span>
+                     ))}
+                  </div>
               </div>
             </div>
           )}
