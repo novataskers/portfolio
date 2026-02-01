@@ -15,7 +15,7 @@ const projects = [
   {
     title: "Project Showreel",
     description: "A high-octane compilation of my best work in cinematography, professional editing, and motion graphics. This showreel highlights my ability to blend visual effects with compelling storytelling.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
+    video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/Portfolio-full-1769983951741.mp4",
     isShowing: true,
     tags: ["Cinematography", "Editing", "VFX"]
   },
