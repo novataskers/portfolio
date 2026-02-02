@@ -32,6 +32,10 @@ const projects = [
         "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/602shots_so-1770044054124.png?width=8000&height=8000&resize=contain"
       ],
     },
+    {
+      title: "3D Render, Real State, Advance Editing",
+      images: [],
+    },
   ];
 
 export function Projects() {
@@ -147,11 +151,20 @@ function AutoSlideshow({ images }: { images: string[] }) {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (images.length === 0) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
     }, 3000);
     return () => clearInterval(timer);
   }, [images.length]);
+
+  if (images.length === 0) {
+    return (
+      <div className="relative w-full h-full bg-gradient-to-br from-muted/20 to-muted/40 flex items-center justify-center">
+        <p className="text-muted-foreground font-space text-sm">Work in Progress</p>
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-muted/10">
@@ -173,6 +186,14 @@ function AutoSlideshow({ images }: { images: string[] }) {
 
 function ModalSlideshow({ images }: { images: string[] }) {
   const [[page, direction], setPage] = useState([0, 0]);
+
+  if (images.length === 0) {
+    return (
+      <div className="relative w-full h-full flex flex-col items-center justify-center bg-black text-white">
+        <p className="text-xl font-space opacity-50">Coming Soon</p>
+      </div>
+    );
+  }
 
   const imageIndex = ((page % images.length) + images.length) % images.length;
 
