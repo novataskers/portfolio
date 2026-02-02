@@ -2,7 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Facebook, Instagram, Briefcase } from "lucide-react";
+import { Mail, Linkedin, Facebook, Instagram } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 
 export function Hero() {
@@ -74,13 +75,15 @@ export function Hero() {
           >
             <Mail size={24} />
           </a>
-          <a
-            href="#"
-            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
-            title="PeoplePerHour"
-          >
-            <Briefcase size={24} />
-          </a>
+            <a
+              href="https://wa.me/8801738944527"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+              title="WhatsApp"
+            >
+              <FaWhatsapp size={24} />
+            </a>
           <a
             href="#"
             className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
