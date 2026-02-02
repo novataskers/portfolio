@@ -13,42 +13,30 @@ import {
 
 const projects = [
     {
-      title: "Video Editing, VFx, AI Videos, Ads",
+      title: "Showreel 2024 - Video Editing & VFX",
       description: "A high-octane compilation of my best work in cinematography, professional editing, and motion graphics. This showreel highlights my ability to blend visual effects with compelling storytelling.",
       video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/Portfolio-full-1769984328419.mp4",
       isShowing: true,
       tags: ["Video Editing", "VFX", "AI Videos", "Ads"]
     },
     {
-      title: "Motion Graphics, UI/UX Design & Animations",
-      description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
+      title: "HireMindX - Autonomous AI Agent",
+      description: "Complete UI/UX design and motion system for an autonomous AI agent. Featuring dynamic data visualization, sleek glassmorphism interfaces, and fluid state transitions.",
       video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/PORTFOLIO-2-1770023753732.mov",
       isShowing: true,
-      tags: ["Animation", "Branding", "After Effects"]
+      tags: ["UI/UX", "Motion Graphics", "AI Agent"]
     },
   {
-    title: "Hollywood Level VFX & CGI",
+    title: "The Golden Empire - Cinematic VFX",
     description: "Advanced visual effects and computer-generated imagery that push the boundaries of reality. Specializing in compositing, particle systems, and realistic environment creation.",
     video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-a-laptop-4481-large.mp4",
     tags: ["VFX", "CGI", "3D Rendering"]
   },
   {
-    title: "High Quality Video Editing",
-    description: "Precision editing for ads and creative content. I focus on rhythm, color grading, and sound design to ensure every frame contributes to the narrative flow.",
+    title: "Invideo AI Studio - Generative Video",
+    description: "Exploring the frontier of AI-driven content creation. Utilizing the latest generative video models to create unique, surreal visual experiences and automated workflows.",
     video: "https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-11604-large.mp4",
-    tags: ["Editing", "Color Grading", "Sound Design"]
-  },
-  {
-    title: "AI Video Generation",
-    description: "Exploring the frontier of AI-driven content creation. Utilizing the latest stable diffusion and generative video models to create unique, surreal visual experiences.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
     tags: ["AI", "Generative Art", "Innovation"]
-  },
-  {
-    title: "AI Documentaries",
-    description: "A new approach to storytelling, combining deep-dive documentary research with AI-enhanced visuals and archival restoration techniques.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
-    tags: ["Documentary", "AI", "Storytelling"]
   },
 ];
 
@@ -135,18 +123,24 @@ export function Projects() {
 
 function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const isMov = src.toLowerCase().endsWith(".mov");
 
   useEffect(() => {
-    if (autoPlay && videoRef.current) {
-      videoRef.current.play().catch(() => {});
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (autoPlay) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
     }
-  }, [autoPlay, src]); // Re-run if src changes
+  }, [autoPlay, src]);
+
+  const isMov = src.toLowerCase().endsWith(".mov");
 
   return (
     <video 
+      key={src}
       ref={videoRef}
-      autoPlay={autoPlay}
       muted 
       loop 
       playsInline
