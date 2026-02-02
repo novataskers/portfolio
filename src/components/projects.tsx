@@ -13,50 +13,38 @@ import {
 const projects = [
     {
       title: "Video Editing, VFx, AI Videos, Ads",
-      description: "A high-octane compilation of my best work in cinematography, professional editing, and motion graphics. This showreel highlights my ability to blend visual effects with compelling storytelling.",
       video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/Portfolio-full-1769984328419.mp4",
       isShowing: true,
-      tags: ["Video Editing", "VFX", "AI Videos", "Ads"]
     },
-        {
-          title: "Motion Graphics, UI/UX Design & Animations",
-          description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
-          video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/PORTFOLIO-1-1770025986409.mp4",
-          isShowing: true,
-          tags: ["Animation", "Branding", "After Effects"]
-        },
+    {
+      title: "Motion Graphics, UI/UX Design & Animations",
+      video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/PORTFOLIO-1-1770025986409.mp4",
+      isShowing: true,
+    },
     {
       title: "AI Agents, SaaS, AI Software, Apps",
-      description: "Custom AI solutions, autonomous agents, and scalable SaaS platforms. Specializing in integrating LLMs, building intuitive user interfaces, and developing high-performance applications.",
-        images: [
-          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/438shots_so-1770043049159.png?width=8000&height=8000&resize=contain",
-          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/520shots_so-1770043104138.png?width=8000&height=8000&resize=contain",
-          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/550shots_so-1770043115911.png?width=8000&height=8000&resize=contain",
-          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/182shots_so-1770044025859.png?width=8000&height=8000&resize=contain",
-          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/779shots_so-1770044041534.png?width=8000&height=8000&resize=contain",
-          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/602shots_so-1770044054124.png?width=8000&height=8000&resize=contain"
-        ],
-      tags: ["AI Agents", "SaaS", "Software", "Apps"]
+      images: [
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/438shots_so-1770043049159.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/520shots_so-1770043104138.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/550shots_so-1770043115911.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/182shots_so-1770044025859.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/779shots_so-1770044041534.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/602shots_so-1770044054124.png?width=8000&height=8000&resize=contain"
+      ],
     },
-  {
-    title: "High Quality Video Editing",
-    description: "Precision editing for ads and creative content. I focus on rhythm, color grading, and sound design to ensure every frame contributes to the narrative flow.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-11604-large.mp4",
-    tags: ["Editing", "Color Grading", "Sound Design"]
-  },
-  {
-    title: "AI Video Generation",
-    description: "Exploring the frontier of AI-driven content creation. Utilizing the latest stable diffusion and generative video models to create unique, surreal visual experiences.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
-    tags: ["AI", "Generative Art", "Innovation"]
-  },
-  {
-    title: "AI Documentaries",
-    description: "A new approach to storytelling, combining deep-dive documentary research with AI-enhanced visuals and archival restoration techniques.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
-    tags: ["Documentary", "AI", "Storytelling"]
-  },
-];
+    {
+      title: "High Quality Video Editing",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-11604-large.mp4",
+    },
+    {
+      title: "AI Video Generation",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
+    },
+    {
+      title: "AI Documentaries",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
+    },
+  ];
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[number] | null>(null);
@@ -127,23 +115,13 @@ export function Projects() {
                   <ModalSlideshow images={selectedProject.images || []} />
                 )}
               </div>
-              <div className="p-6 md:p-10 space-y-4">
-                <DialogHeader>
-                  <DialogTitle className="text-2xl md:text-4xl font-bold font-space text-center">
-                    {selectedProject.title}
-                  </DialogTitle>
-                </DialogHeader>
-                <p className="text-muted-foreground text-center max-w-2xl mx-auto leading-relaxed">
-                  {selectedProject.description}
-                </p>
-                <div className="flex flex-wrap justify-center gap-2 pt-2">
-                  {selectedProject.tags.map(tag => (
-                    <span key={tag} className="px-3 py-1 bg-muted/50 rounded-full text-xs font-medium border border-muted">
-                      {tag}
-                    </span>
-                  ))}
+                <div className="p-6 md:p-10">
+                  <DialogHeader>
+                    <DialogTitle className="text-2xl md:text-4xl font-bold font-space text-center">
+                      {selectedProject.title}
+                    </DialogTitle>
+                  </DialogHeader>
                 </div>
-              </div>
             </div>
           )}
         </DialogContent>
