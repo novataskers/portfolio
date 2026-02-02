@@ -56,10 +56,9 @@ export function Projects() {
 
   return (
     <section id="works" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto space-y-12">
-        <div className="space-y-4 max-w-2xl">
-          <h2 className="text-3xl md:text-5xl font-bold font-space tracking-tight">Selected Works</h2>
-          <p className="text-muted-foreground text-lg">A showcase of cinematic digital experiences and high-impact design solutions.</p>
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl md:text-5xl font-bold font-space tracking-tight">My Portfolio</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
