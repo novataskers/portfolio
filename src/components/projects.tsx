@@ -28,11 +28,14 @@ const projects = [
     {
       title: "AI Agents, SaaS, AI Software, Apps",
       description: "Custom AI solutions, autonomous agents, and scalable SaaS platforms. Specializing in integrating LLMs, building intuitive user interfaces, and developing high-performance applications.",
-      images: [
-        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/438shots_so-1770043049159.png?width=8000&height=8000&resize=contain",
-        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/520shots_so-1770043104138.png?width=8000&height=8000&resize=contain",
-        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/550shots_so-1770043115911.png?width=8000&height=8000&resize=contain"
-      ],
+        images: [
+          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/438shots_so-1770043049159.png?width=8000&height=8000&resize=contain",
+          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/520shots_so-1770043104138.png?width=8000&height=8000&resize=contain",
+          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/550shots_so-1770043115911.png?width=8000&height=8000&resize=contain",
+          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/182shots_so-1770044025859.png?width=8000&height=8000&resize=contain",
+          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/779shots_so-1770044041534.png?width=8000&height=8000&resize=contain",
+          "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/602shots_so-1770044054124.png?width=8000&height=8000&resize=contain"
+        ],
       tags: ["AI Agents", "SaaS", "Software", "Apps"]
     },
   {
