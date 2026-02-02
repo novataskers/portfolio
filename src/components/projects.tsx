@@ -56,9 +56,9 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
 
   return (
-    <section id="works" className="py-24 px-6">
-      <div className="max-w-7xl mx-auto space-y-8">
-        <div className="max-w-2xl">
+    <section id="works" className="py-12 px-6">
+      <div className="max-w-7xl mx-auto space-y-8 text-center">
+        <div>
           <h2 className="text-3xl md:text-5xl font-bold font-space tracking-tight">My Portfolio</h2>
         </div>
 
