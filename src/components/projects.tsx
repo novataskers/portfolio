@@ -19,12 +19,13 @@ const projects = [
       isShowing: true,
       tags: ["Video Editing", "VFX", "AI Videos", "Ads"]
     },
-  {
-    title: "Professional Motion Graphics",
-    description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
-    tags: ["Animation", "Branding", "After Effects"]
-  },
+    {
+      title: "Motion Graphics, UI/UX Design & Animations",
+      description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
+      video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/PORTFOLIO-2-1770023293020.mov",
+      isShowing: true,
+      tags: ["Animation", "Branding", "After Effects"]
+    },
   {
     title: "Hollywood Level VFX & CGI",
     description: "Advanced visual effects and computer-generated imagery that push the boundaries of reality. Specializing in compositing, particle systems, and realistic environment creation.",
@@ -101,15 +102,15 @@ export function Projects() {
           {selectedProject && (
             <div className="flex flex-col">
               <div className="relative aspect-video w-full bg-black">
-                  <video 
-                    autoPlay 
-                    controls 
-                    loop 
-                    playsInline
-                    className="w-full h-full object-contain"
-                  >
-                  <source src={selectedProject.video} type="video/mp4" />
-                </video>
+                    <video 
+                      autoPlay 
+                      controls 
+                      loop 
+                      playsInline
+                      className="w-full h-full object-contain"
+                    >
+                    <source src={selectedProject.video} />
+                  </video>
               </div>
                 <div className="p-6 md:p-10 space-y-4">
                   <DialogHeader>
@@ -146,7 +147,7 @@ function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
       onMouseLeave={(e) => !autoPlay && e.currentTarget.pause()}
       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
     >
-      <source src={src} type="video/mp4" />
+      <source src={src} />
     </video>
   );
 }
