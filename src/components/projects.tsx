@@ -34,7 +34,8 @@ const projects = [
     },
     {
       title: "3D Render, Real State, Advance Editing",
-      images: [],
+      video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/Portfolio-555-1770050651105.mp4",
+      isShowing: true,
     },
   ];
 
