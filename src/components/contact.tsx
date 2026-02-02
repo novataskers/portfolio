@@ -30,8 +30,8 @@ export function Contact() {
               </div>
                 <div>
                   <span className="block text-sm text-muted-foreground uppercase tracking-wider font-bold">Email Me</span>
-                  <a href="mailto:hello@jihanahmed.com" className="text-lg font-medium hover:text-primary transition-colors">
-                    hello@jihanahmed.com
+                  <a href="mailto:jihanahmed486@gmail.com" className="text-lg font-medium hover:text-primary transition-colors">
+                    jihanahmed486@gmail.com
                   </a>
                 </div>
             </div>

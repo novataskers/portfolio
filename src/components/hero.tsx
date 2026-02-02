@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { Mail, Linkedin, Facebook, Instagram, Briefcase } from "lucide-react";
 import Link from "next/link";
 
 export function Hero() {
@@ -14,7 +14,7 @@ export function Hero() {
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 text-center space-y-6">
+      <div className="max-w-4xl mx-auto px-6 text-center space-y-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -65,21 +65,43 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
+          className="flex items-center justify-center gap-6"
         >
-          <Link
-            href="#works"
-            className="group flex items-center gap-2 px-8 py-4 rounded-full bg-foreground text-background font-medium transition-transform hover:scale-105"
+          <a
+            href="mailto:jihanahmed486@gmail.com"
+            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+            title="Email"
           >
-            View Projects
-            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-          </Link>
-          <Link
-            href="#contact"
-            className="px-8 py-4 rounded-full bg-background border border-muted font-medium hover:bg-muted transition-colors"
+            <Mail size={24} />
+          </a>
+          <a
+            href="#"
+            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+            title="PeoplePerHour"
           >
-            Get in touch
-          </Link>
+            <Briefcase size={24} />
+          </a>
+          <a
+            href="#"
+            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+            title="LinkedIn"
+          >
+            <Linkedin size={24} />
+          </a>
+          <a
+            href="#"
+            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+            title="Facebook"
+          >
+            <Facebook size={24} />
+          </a>
+          <a
+            href="#"
+            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+            title="Instagram"
+          >
+            <Instagram size={24} />
+          </a>
         </motion.div>
       </div>
 
