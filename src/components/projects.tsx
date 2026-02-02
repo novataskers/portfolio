@@ -102,12 +102,13 @@ export function Projects() {
           {selectedProject && (
             <div className="flex flex-col">
               <div className="relative aspect-video w-full bg-black">
-                <video 
-                  autoPlay 
-                  controls 
-                  loop 
-                  className="w-full h-full object-contain"
-                >
+                  <video 
+                    autoPlay 
+                    controls 
+                    loop 
+                    playsInline
+                    className="w-full h-full object-contain"
+                  >
                   <source src={selectedProject.video} type="video/mp4" />
                 </video>
               </div>
@@ -149,6 +150,7 @@ function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
   return (
     <video 
       ref={videoRef}
+      autoPlay={autoPlay}
       muted 
       loop 
       playsInline
