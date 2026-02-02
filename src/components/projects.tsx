@@ -111,24 +111,13 @@ export function Projects() {
                   <source src={selectedProject.video} type="video/mp4" />
                 </video>
               </div>
-              <div className="p-6 md:p-10 space-y-4">
-                <DialogHeader>
-                  <DialogTitle className="text-2xl md:text-4xl font-bold font-space">
-                    {selectedProject.title}
-                  </DialogTitle>
-                  <DialogDescription className="text-base md:text-lg text-muted-foreground leading-relaxed pt-2">
-                    {selectedProject.description}
-                  </DialogDescription>
-                </DialogHeader>
-                
-                  <div className="flex flex-wrap gap-2 pt-2">
-                     {selectedProject.tags.map((tag) => (
-                       <span key={tag} className="px-3 py-1 rounded-full bg-muted text-xs font-medium">
-                         {tag}
-                       </span>
-                     ))}
-                  </div>
-              </div>
+                <div className="p-6 md:p-10 space-y-4">
+                  <DialogHeader>
+                    <DialogTitle className="text-2xl md:text-4xl font-bold font-space">
+                      {selectedProject.title}
+                    </DialogTitle>
+                  </DialogHeader>
+                </div>
             </div>
           )}
         </DialogContent>
