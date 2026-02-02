@@ -12,13 +12,13 @@ import {
 } from "@/components/ui/dialog";
 
 const projects = [
-  {
-    title: "Project Showreel",
-    description: "A high-octane compilation of my best work in cinematography, professional editing, and motion graphics. This showreel highlights my ability to blend visual effects with compelling storytelling.",
-    video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/Portfolio-full-1769983951741.mp4",
-    isShowing: true,
-    tags: ["Cinematography", "Editing", "VFX"]
-  },
+    {
+      title: "Project Showreel",
+      description: "A high-octane compilation of my best work in cinematography, professional editing, and motion graphics. This showreel highlights my ability to blend visual effects with compelling storytelling.",
+      video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/Portfolio-full-1769984328419.mp4",
+      isShowing: true,
+      tags: ["Cinematography", "Editing", "VFX"]
+    },
   {
     title: "Professional Motion Graphics",
     description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
