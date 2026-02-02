@@ -32,18 +32,6 @@ const projects = [
         "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/602shots_so-1770044054124.png?width=8000&height=8000&resize=contain"
       ],
     },
-    {
-      title: "High Quality Video Editing",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-stars-in-the-night-sky-11604-large.mp4",
-    },
-    {
-      title: "AI Video Generation",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-the-earth-2041-large.mp4",
-    },
-    {
-      title: "AI Documentaries",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-data-processing-on-a-digital-screen-22646-large.mp4",
-    },
   ];
 
 export function Projects() {
