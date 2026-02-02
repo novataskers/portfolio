@@ -103,14 +103,16 @@ export function Projects() {
             <div className="flex flex-col">
               <div className="relative aspect-video w-full bg-black">
                     <video 
-                      autoPlay 
-                      controls 
-                      loop 
-                      playsInline
-                      className="w-full h-full object-contain"
-                    >
-                    <source src={selectedProject.video} />
-                  </video>
+                        key={selectedProject.video}
+                        src={selectedProject.video}
+                        autoPlay 
+                        muted
+                        controls 
+                        loop 
+                        playsInline
+                        preload="auto"
+                        className="w-full h-full object-contain"
+                      />
               </div>
                 <div className="p-6 md:p-10 space-y-4">
                   <DialogHeader>
@@ -129,6 +131,7 @@ export function Projects() {
 
 function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const isMov = src.toLowerCase().endsWith(".mov");
 
   useEffect(() => {
     if (autoPlay && videoRef.current) {
@@ -139,15 +142,15 @@ function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
   return (
     <video 
       ref={videoRef}
+      src={src}
       autoPlay={autoPlay}
       muted 
       loop 
       playsInline
+      preload="auto"
       onMouseEnter={(e) => e.currentTarget.play()}
       onMouseLeave={(e) => !autoPlay && e.currentTarget.pause()}
       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-    >
-      <source src={src} />
-    </video>
+    />
   );
 }
