@@ -19,13 +19,13 @@ const projects = [
       isShowing: true,
       tags: ["Video Editing", "VFX", "AI Videos", "Ads"]
     },
-      {
-        title: "Motion Graphics, UI/UX Design & Animations",
-        description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
-        video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/HiremindX-Video-Recording-1738520371458.mov",
-        isShowing: true,
-        tags: ["Animation", "Branding", "After Effects"]
-      },
+        {
+          title: "Motion Graphics, UI/UX Design & Animations",
+          description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
+          video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/document-uploads/PORTFOLIO-1-1770025986409.mp4",
+          isShowing: true,
+          tags: ["Animation", "Branding", "After Effects"]
+        },
   {
     title: "Hollywood Level VFX & CGI",
     description: "Advanced visual effects and computer-generated imagery that push the boundaries of reality. Specializing in compositing, particle systems, and realistic environment creation.",
@@ -131,7 +131,6 @@ export function Projects() {
 
 function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const isMov = src.toLowerCase().endsWith(".mov");
 
   useEffect(() => {
     if (autoPlay && videoRef.current) {
