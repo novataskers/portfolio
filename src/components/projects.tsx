@@ -22,7 +22,7 @@ const projects = [
     {
       title: "Motion Graphics, UI/UX Design & Animations",
       description: "Dynamic motion designs and animations that bring brands to life. From logo reveals to complex kinetic typography, focusing on fluid transitions and impactful timing.",
-      video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/PORTFOLIO-2-1770023293020.mov",
+      video: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/PORTFOLIO-2-1770023753732.mov",
       isShowing: true,
       tags: ["Animation", "Branding", "After Effects"]
     },
@@ -73,12 +73,12 @@ export function Projects() {
               onClick={() => setSelectedProject(project)}
               className="group relative bg-muted/20 rounded-2xl overflow-hidden border border-muted transition-all hover:border-primary/50 cursor-pointer"
             >
-              <div className="relative aspect-video overflow-hidden">
-                <ProjectVideo 
-                  src={project.video} 
-                  autoPlay={project.isShowing} 
-                />
-                <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors duration-300" />
+                <div className="relative aspect-video overflow-hidden">
+                  <ProjectVideo 
+                    src={project.video} 
+                    autoPlay={!!project.isShowing} 
+                  />
+                  <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors duration-300" />
                 
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="p-3 rounded-full bg-background/80 backdrop-blur-md border border-muted shadow-lg">
@@ -101,19 +101,23 @@ export function Projects() {
         <DialogContent className="max-w-4xl p-0 overflow-hidden bg-background border-muted rounded-2xl">
           {selectedProject && (
             <div className="flex flex-col">
-              <div className="relative aspect-video w-full bg-black">
-                    <video 
-                        key={selectedProject.video}
-                        src={selectedProject.video}
-                        autoPlay 
-                        muted
-                        controls 
-                        loop 
-                        playsInline
-                        preload="auto"
-                        className="w-full h-full object-contain"
-                      />
-              </div>
+                <div className="relative aspect-video w-full bg-black">
+                      <video 
+                          key={selectedProject.video}
+                          autoPlay 
+                          muted
+                          controls 
+                          loop 
+                          playsInline
+                          preload="auto"
+                          className="w-full h-full object-contain"
+                        >
+                          <source 
+                            src={selectedProject.video} 
+                            type={selectedProject.video.toLowerCase().endsWith(".mov") ? "video/quicktime" : "video/mp4"} 
+                          />
+                        </video>
+                </div>
                 <div className="p-6 md:p-10 space-y-4">
                   <DialogHeader>
                     <DialogTitle className="text-2xl md:text-4xl font-bold font-space">
@@ -137,12 +141,11 @@ function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
     if (autoPlay && videoRef.current) {
       videoRef.current.play().catch(() => {});
     }
-  }, [autoPlay]);
+  }, [autoPlay, src]); // Re-run if src changes
 
   return (
     <video 
       ref={videoRef}
-      src={src}
       autoPlay={autoPlay}
       muted 
       loop 
@@ -151,6 +154,9 @@ function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
       onMouseEnter={(e) => e.currentTarget.play()}
       onMouseLeave={(e) => !autoPlay && e.currentTarget.pause()}
       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-    />
+    >
+      <source src={src} type={isMov ? "video/quicktime" : "video/mp4"} />
+      Your browser does not support the video tag.
+    </video>
   );
 }
