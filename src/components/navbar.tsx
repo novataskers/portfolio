@@ -9,8 +9,6 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { name: "Portfolio", href: "#works" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
