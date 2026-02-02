@@ -26,12 +26,12 @@ const projects = [
           isShowing: true,
           tags: ["Animation", "Branding", "After Effects"]
         },
-  {
-    title: "Hollywood Level VFX & CGI",
-    description: "Advanced visual effects and computer-generated imagery that push the boundaries of reality. Specializing in compositing, particle systems, and realistic environment creation.",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-a-laptop-4481-large.mp4",
-    tags: ["VFX", "CGI", "3D Rendering"]
-  },
+    {
+      title: "AI Agents, SaaS, AI Software, Apps",
+      description: "Custom AI solutions, autonomous agents, and scalable SaaS platforms. Specializing in integrating LLMs, building intuitive user interfaces, and developing high-performance applications.",
+      video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-a-laptop-4481-large.mp4",
+      tags: ["AI Agents", "SaaS", "Software", "Apps"]
+    },
   {
     title: "High Quality Video Editing",
     description: "Precision editing for ads and creative content. I focus on rhythm, color grading, and sound design to ensure every frame contributes to the narrative flow.",
