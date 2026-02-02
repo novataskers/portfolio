@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
 } from "@/components/ui/dialog";
 
 const projects = [
@@ -29,7 +28,11 @@ const projects = [
     {
       title: "AI Agents, SaaS, AI Software, Apps",
       description: "Custom AI solutions, autonomous agents, and scalable SaaS platforms. Specializing in integrating LLMs, building intuitive user interfaces, and developing high-performance applications.",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-man-working-on-a-laptop-4481-large.mp4",
+      images: [
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/438shots_so-1770043049159.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/520shots_so-1770043104138.png?width=8000&height=8000&resize=contain",
+        "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/92e43c98-db2e-4e2b-aa10-175b994a78d3/550shots_so-1770043115911.png?width=8000&height=8000&resize=contain"
+      ],
       tags: ["AI Agents", "SaaS", "Software", "Apps"]
     },
   {
@@ -53,7 +56,7 @@ const projects = [
 ];
 
 export function Projects() {
-  const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
+  const [selectedProject, setSelectedProject] = useState<typeof projects[number] | null>(null);
 
   return (
     <section id="works" className="py-12 px-6">
@@ -74,10 +77,14 @@ export function Projects() {
               className="group relative bg-muted/20 rounded-2xl overflow-hidden border border-muted transition-all hover:border-primary/50 cursor-pointer"
             >
               <div className="relative aspect-video overflow-hidden">
-                <ProjectVideo 
-                  src={project.video} 
-                  autoPlay={project.isShowing} 
-                />
+                {"video" in project && project.video ? (
+                  <ProjectVideo 
+                    src={project.video} 
+                    autoPlay={project.isShowing} 
+                  />
+                ) : (
+                  <AutoSlideshow images={project.images || []} />
+                )}
                 <div className="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors duration-300" />
                 
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
@@ -98,29 +105,42 @@ export function Projects() {
       </div>
 
       <Dialog open={!!selectedProject} onOpenChange={(open) => !open && setSelectedProject(null)}>
-        <DialogContent className="max-w-4xl p-0 overflow-hidden bg-background border-muted rounded-2xl">
+        <DialogContent className="max-w-5xl p-0 overflow-hidden bg-background border-muted rounded-2xl">
           {selectedProject && (
             <div className="flex flex-col">
               <div className="relative aspect-video w-full bg-black">
-                    <video 
-                        key={selectedProject.video}
-                        src={selectedProject.video}
-                        autoPlay 
-                        muted
-                        controls 
-                        loop 
-                        playsInline
-                        preload="auto"
-                        className="w-full h-full object-contain"
-                      />
+                {"video" in selectedProject && selectedProject.video ? (
+                  <video 
+                    key={selectedProject.video}
+                    src={selectedProject.video}
+                    autoPlay 
+                    muted
+                    controls 
+                    loop 
+                    playsInline
+                    className="w-full h-full object-contain"
+                  />
+                ) : (
+                  <ModalSlideshow images={selectedProject.images || []} />
+                )}
               </div>
-                <div className="p-6 md:p-10 space-y-4">
-                  <DialogHeader>
-                    <DialogTitle className="text-2xl md:text-4xl font-bold font-space">
-                      {selectedProject.title}
-                    </DialogTitle>
-                  </DialogHeader>
+              <div className="p-6 md:p-10 space-y-4">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl md:text-4xl font-bold font-space text-center">
+                    {selectedProject.title}
+                  </DialogTitle>
+                </DialogHeader>
+                <p className="text-muted-foreground text-center max-w-2xl mx-auto leading-relaxed">
+                  {selectedProject.description}
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-2">
+                  {selectedProject.tags.map(tag => (
+                    <span key={tag} className="px-3 py-1 bg-muted/50 rounded-full text-xs font-medium border border-muted">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
+              </div>
             </div>
           )}
         </DialogContent>
@@ -151,5 +171,123 @@ function ProjectVideo({ src, autoPlay }: { src: string; autoPlay?: boolean }) {
       onMouseLeave={(e) => !autoPlay && e.currentTarget.pause()}
       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
     />
+  );
+}
+
+function AutoSlideshow({ images }: { images: string[] }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % images.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [images.length]);
+
+  return (
+    <div className="relative w-full h-full overflow-hidden bg-muted/10">
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={images[index]}
+          src={images[index]}
+          alt="Project preview"
+          initial={{ opacity: 0, scale: 1.1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          transition={{ duration: 0.8 }}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function ModalSlideshow({ images }: { images: string[] }) {
+  const [[page, direction], setPage] = useState([0, 0]);
+
+  const imageIndex = ((page % images.length) + images.length) % images.length;
+
+  const paginate = (newDirection: number) => {
+    setPage([page + newDirection, newDirection]);
+  };
+
+  const variants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1
+    },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0
+    })
+  };
+
+  return (
+    <div className="relative w-full h-full flex items-center justify-center overflow-hidden bg-black group/modal">
+      <AnimatePresence initial={false} custom={direction}>
+        <motion.img
+          key={page}
+          src={images[imageIndex]}
+          custom={direction}
+          variants={variants}
+          initial="enter"
+          animate="center"
+          exit="exit"
+          transition={{
+            x: { type: "spring", stiffness: 300, damping: 30 },
+            opacity: { duration: 0.2 }
+          }}
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={1}
+          onDragEnd={(e, { offset, velocity }) => {
+            const swipe = Math.abs(offset.x) * velocity.x;
+            if (swipe < -10000) {
+              paginate(1);
+            } else if (swipe > 10000) {
+              paginate(-1);
+            }
+          }}
+          className="absolute w-full h-full object-contain cursor-grab active:cursor-grabbing"
+        />
+      </AnimatePresence>
+
+      <button
+        className="absolute left-4 z-10 p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white opacity-0 group-hover/modal:opacity-100 transition-opacity hover:bg-black/60"
+        onClick={(e) => {
+          e.stopPropagation();
+          paginate(-1);
+        }}
+      >
+        <ChevronLeft size={24} />
+      </button>
+
+      <button
+        className="absolute right-4 z-10 p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white opacity-0 group-hover/modal:opacity-100 transition-opacity hover:bg-black/60"
+        onClick={(e) => {
+          e.stopPropagation();
+          paginate(1);
+        }}
+      >
+        <ChevronRight size={24} />
+      </button>
+
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+        {images.map((_, i) => (
+          <div
+            key={i}
+            className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+              i === imageIndex ? "bg-white w-4" : "bg-white/40"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
   );
 }
