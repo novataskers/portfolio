@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Facebook, Instagram } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 
@@ -85,26 +85,15 @@ export function Hero() {
               <FaWhatsapp size={24} />
             </a>
           <a
-            href="#"
-            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
-            title="LinkedIn"
+            href="https://www.linkedin.com/in/socalledbadshah/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
+              title="LinkedIn"
           >
             <Linkedin size={24} />
           </a>
-          <a
-            href="#"
-            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
-            title="Facebook"
-          >
-            <Facebook size={24} />
-          </a>
-          <a
-            href="#"
-            className="p-3 rounded-full bg-muted/50 border border-muted text-muted-foreground hover:text-primary hover:border-primary/50 transition-all hover:-translate-y-1"
-            title="Instagram"
-          >
-            <Instagram size={24} />
-          </a>
+
         </motion.div>
       </div>
     </section>
